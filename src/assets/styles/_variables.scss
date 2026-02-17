@@ -1,0 +1,79 @@
+@use "sass:map";
+
+
+$color-new: #3498db;
+$color-progress: #f39c12;
+$color-closed: #27ae60;
+$color-bg: #f4f7f6;
+$color-white: #ffffff;
+$color-dark: #2c3e50;
+
+$font-family-base: 'Inter', system-ui, -apple-system, sans-serif;
+$font-weights: ("light": 300, "regular": 400, "medium": 500, "semibold": 600, "bold": 700);
+$font-sizes: ("xs": 0.75rem, "sm": 0.875rem, "base": 1rem, "lg": 1.125rem, "xl": 1.25rem);
+
+$spacing: 1rem;
+
+$skeleton-bg: #e0e0e0;
+$skeleton-shimmer: #f0f0f0;
+
+:root {
+  --color-primary: #3498db;
+  --color-success: #27ae60;
+  --color-warning: #f39c12;
+  --color-danger: #e74c3c;
+  --color-text-main: #2c3e50;
+  --color-text-muted: #888888;
+  --color-bg-app: #f4f7f6;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.05);
+  
+  --spacing-inline: 1rem;
+  --spacing-block: 1.5rem;
+  --container-padding: 1rem;
+
+
+  --container-padding: clamp(1rem, 5vw, 4rem);
+  --spacing-block: clamp(1.5rem, 3vh, 3rem);
+  --spacing-inline: clamp(1rem, 5vw, 2.5rem);
+  --spacing-base: clamp(1rem, 2vw, 1.25rem);
+
+  @media (min-width: 768px) {
+    --spacing-inline: 1.5rem;
+    --spacing-block: 2rem;
+    --container-padding: 2rem;
+  }
+
+  @media (min-width: 1200px) {
+    --spacing-inline: 2.5rem;
+    --spacing-block: 3rem;
+    --container-padding: 2rem;
+  }
+}
+
+@function weight($key) {
+  @return map.get($font-weights, $key);
+}
+
+@function size($key) {
+  @return map.get($font-sizes, $key);
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@mixin skeleton-loading {
+  position: relative;
+  overflow: hidden;
+  background-color: #e2e8f0;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: shimmer 1.5s infinite;
+  }
+}
